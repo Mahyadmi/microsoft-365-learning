@@ -1,0 +1,320 @@
+{
+  "repo": "microsoft-365-learning",
+  "title": "Microsoft 365 Administration",
+  "brand": "Microsoft 365",
+  "intro": "Practise identity, licensing, Exchange, Teams, SharePoint and device administration using fictional support tickets. No live tenant is required.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Tenant structure",
+      "slug": "week-01-tenant-structure",
+      "skills": [
+        {
+          "name": "Tenant",
+          "definition": "An organisation’s Microsoft cloud identity and service boundary.",
+          "example": "The company manages its own directory boundary"
+        },
+        {
+          "name": "Domain",
+          "definition": "A verified naming space used for identities and addresses.",
+          "example": "The organisation verifies ownership of example.org"
+        },
+        {
+          "name": "Subscription",
+          "definition": "An agreement supplying specific service entitlements.",
+          "example": "An agreement supplies 80 available seats"
+        }
+      ],
+      "case": "A new company wants users to sign in with its existing domain.",
+      "diagnosis": "Domain verification, user creation and assigning services are separate stages. Changing mail routing needs its own planned checks.",
+      "task": "Write an onboarding sequence for three pilot accounts.",
+      "solution": "Verify ownership through approved DNS administration, create pilot identities, assign the required licences and test sign-in and service access before migration."
+    },
+    {
+      "week": 2,
+      "title": "Microsoft Entra ID",
+      "slug": "week-02-microsoft-entra-id",
+      "skills": [
+        {
+          "name": "User object",
+          "definition": "A directory representation of an individual identity.",
+          "example": "A new employee gets a directory identifier and sign-in name"
+        },
+        {
+          "name": "Security group",
+          "definition": "A membership set used for access assignments.",
+          "example": "All approved payroll readers are assigned together"
+        },
+        {
+          "name": "Administrative role",
+          "definition": "A defined collection of management permissions.",
+          "example": "A support operator receives a defined set of account management duties"
+        }
+      ],
+      "case": "A help desk employee can read a shared document but cannot manage accounts.",
+      "diagnosis": "Content access and administrative permissions are independent. Determine the exact support operation before assigning a role.",
+      "task": "Draft responsibilities for support, finance and identity administrators.",
+      "solution": "Give finance access to finance content, support only the approved help desk tasks and directory administrators responsibility for privileged changes. Review overlap regularly."
+    },
+    {
+      "week": 3,
+      "title": "Licence management",
+      "slug": "week-03-licence-management",
+      "skills": [
+        {
+          "name": "Product licence",
+          "definition": "Entitlement to a bundle of Microsoft services.",
+          "example": "A user receives one entitlement from the purchased bundle"
+        },
+        {
+          "name": "Service plan",
+          "definition": "An individual service component within a licensed product.",
+          "example": "One feature within that bundle is disabled for the user"
+        },
+        {
+          "name": "Group assignment",
+          "definition": "Applying an entitlement through eligible group membership.",
+          "example": "Membership in the starter group supplies the required product"
+        }
+      ],
+      "case": "A starter has a product assigned but cannot use a required service.",
+      "diagnosis": "Check whether the relevant plan is enabled and provisioned, whether assignment errors exist and whether the product includes the feature.",
+      "task": "Reconcile 80 purchased seats, 74 assigned and nine approved starters.",
+      "solution": "Six seats remain, leaving a shortfall of three. Confirm actual assignments and obtain approved capacity before promising access."
+    },
+    {
+      "week": 4,
+      "title": "Sign-in support",
+      "slug": "week-04-sign-in-support",
+      "skills": [
+        {
+          "name": "Sign-in log",
+          "definition": "Record of an authentication attempt and its outcome.",
+          "example": "A support analyst reviews a timestamp and authentication outcome"
+        },
+        {
+          "name": "Conditional Access",
+          "definition": "Policy evaluation using signals such as identity, application and device state.",
+          "example": "A rule requires a managed device for a selected application"
+        },
+        {
+          "name": "Device compliance",
+          "definition": "An assessed result against configured device requirements.",
+          "example": "An enrolled phone fails an assessed operating-system requirement"
+        }
+      ],
+      "case": "A user signs in on a managed laptop but access from a personal phone is refused.",
+      "diagnosis": "Compare the same application and user at the two timestamps. A device condition may explain the difference.",
+      "task": "Write a support note naming the evidence to gather and the approved next step.",
+      "solution": "Record correlation ID, time, policy result and compliance state. Direct the user to a supported device or approved enrolment route while preserving policy."
+    },
+    {
+      "week": 5,
+      "title": "Exchange Online",
+      "slug": "week-05-exchange-online",
+      "skills": [
+        {
+          "name": "Mailbox",
+          "definition": "Storage and service context for email and calendar items.",
+          "example": "The employee’s calendar and inbox are stored together"
+        },
+        {
+          "name": "Alias",
+          "definition": "An additional address delivering to an existing recipient.",
+          "example": "An additional sales address delivers to the same recipient"
+        },
+        {
+          "name": "Shared mailbox",
+          "definition": "A mailbox designed for delegated access by a team.",
+          "example": "Several authorised agents work from one common enquiries inbox"
+        }
+      ],
+      "case": "The enquiries address needs a common history and replies from different staff.",
+      "diagnosis": "An alias on one employee’s mailbox ties the history to that person. A shared mailbox better fits team ownership.",
+      "task": "Compare the access needed to read enquiries with the permission to reply as the team.",
+      "solution": "Review mailbox access separately from Send As or Send on Behalf. Test approved delegates and verify an unrelated account has no access."
+    },
+    {
+      "week": 6,
+      "title": "Mail flow",
+      "slug": "week-06-mail-flow",
+      "skills": [
+        {
+          "name": "MX record",
+          "definition": "DNS information identifying a domain’s receiving mail servers.",
+          "example": "The sending server looks up the recipient domain’s preferred mail exchanger"
+        },
+        {
+          "name": "Message trace",
+          "definition": "Delivery events associated with a message in the service.",
+          "example": "The administrator follows a message ID through delivery stages"
+        },
+        {
+          "name": "Non-delivery report",
+          "definition": "A diagnostic response explaining a failed delivery.",
+          "example": "The sender receives a diagnostic explaining why delivery failed"
+        }
+      ],
+      "case": "An internal sender reports success but an external recipient has no message.",
+      "diagnosis": "Submission, transport and final recipient visibility are different checkpoints. Compare timestamp, message ID and trace outcome.",
+      "task": "Draft a triage tree for failed, pending and delivered traces.",
+      "solution": "For failure inspect the diagnostic reason. For pending check the delivery stage. For delivered confirm destination and recipient-side handling without requesting private message contents."
+    },
+    {
+      "week": 7,
+      "title": "SharePoint permissions",
+      "slug": "week-07-sharepoint-permissions",
+      "skills": [
+        {
+          "name": "Site",
+          "definition": "A workspace containing pages, libraries and access boundaries.",
+          "example": "A project has a dedicated workspace for documents and pages"
+        },
+        {
+          "name": "Permission inheritance",
+          "definition": "Access passed from a parent object to a child.",
+          "example": "A folder receives its parent library’s reader list"
+        },
+        {
+          "name": "Sharing link",
+          "definition": "A reference granting or using access under a defined audience and scope.",
+          "example": "A specific-people URL provides access to a selected document"
+        }
+      ],
+      "case": "An employee leaves a project group but still opens one file.",
+      "diagnosis": "A direct grant, different group or earlier sharing link may still provide access. Trace effective permissions on the item.",
+      "task": "Design a review for a confidential project library.",
+      "solution": "List intended readers and editors, inherited and unique grants and link audiences. Remove only obsolete access through approval and retest with representative identities."
+    },
+    {
+      "week": 8,
+      "title": "OneDrive and collaboration",
+      "slug": "week-08-onedrive-and-collaboration",
+      "skills": [
+        {
+          "name": "OneDrive",
+          "definition": "User-associated file storage and synchronisation.",
+          "example": "An employee syncs their own work folder across devices"
+        },
+        {
+          "name": "Version history",
+          "definition": "Stored revisions that can support recovery of earlier content.",
+          "example": "A reviewer retrieves the spreadsheet contents from last Tuesday"
+        },
+        {
+          "name": "Sync conflict",
+          "definition": "Competing edits that cannot be reconciled automatically.",
+          "example": "Two offline copies contain competing edits to the same cell"
+        }
+      ],
+      "case": "A departing employee owns a spreadsheet needed every day by finance.",
+      "diagnosis": "Personal ownership creates a continuity dependency. Agree a team location and preserve required revisions before changing access.",
+      "task": "Plan a transfer with tests for links, editing and recovery.",
+      "solution": "Inventory collaborators, move using an approved method to the team library and validate links and version requirements. Confirm two team members can work independently."
+    },
+    {
+      "week": 9,
+      "title": "Microsoft Teams",
+      "slug": "week-09-microsoft-teams",
+      "skills": [
+        {
+          "name": "Team",
+          "definition": "A collaboration group with shared membership and resources.",
+          "example": "A project group shares collaboration resources and membership"
+        },
+        {
+          "name": "Channel",
+          "definition": "A conversation and work area within a team.",
+          "example": "A restricted discussion area has its own participant list"
+        },
+        {
+          "name": "Meeting policy",
+          "definition": "A set of controls governing available meeting capabilities.",
+          "example": "A setting governs who can present during calls"
+        }
+      ],
+      "case": "A member sees a team but cannot open a private channel’s files.",
+      "diagnosis": "Private channels have their own membership and associated file permissions. Team membership alone is insufficient.",
+      "task": "Compare standard and private channel access for a new project member.",
+      "solution": "Confirm team membership for standard content. For restricted material verify explicit channel membership and its associated site. Test the exact file."
+    },
+    {
+      "week": 10,
+      "title": "Intune device management",
+      "slug": "week-10-intune-device-management",
+      "skills": [
+        {
+          "name": "Enrolment",
+          "definition": "Registering a device for management under an approved process.",
+          "example": "A tablet enters the organisation’s management process"
+        },
+        {
+          "name": "Configuration profile",
+          "definition": "Settings targeted at selected managed devices or users.",
+          "example": "A Wi-Fi setting is assigned to a selected group of devices"
+        },
+        {
+          "name": "Compliance policy",
+          "definition": "Criteria used to assess whether a device meets requirements.",
+          "example": "A rule evaluates whether the installed OS meets the minimum"
+        }
+      ],
+      "case": "A policy targets 60 devices. Forty-five pass, five fail and ten have not reported.",
+      "diagnosis": "A sent configuration and confirmed compliance are separate. Unknown state needs investigation.",
+      "task": "Calculate confirmed compliance and propose a staged remediation plan.",
+      "solution": "45 of 60 is 75%. Review the five reported failures by reason and investigate ten check-in gaps. Pilot remediation on representative devices before expanding."
+    },
+    {
+      "week": 11,
+      "title": "Employee lifecycle",
+      "slug": "week-11-employee-lifecycle",
+      "skills": [
+        {
+          "name": "Joiner",
+          "definition": "New employee receiving approved initial access.",
+          "example": "A new member of staff receives a mailbox and initial team access"
+        },
+        {
+          "name": "Mover",
+          "definition": "Employee whose changing duties require access reassessment.",
+          "example": "An internal transfer requires removal of previous payroll access"
+        },
+        {
+          "name": "Leaver",
+          "definition": "Departing identity requiring coordinated deprovisioning and data handover.",
+          "example": "A departing owner hands over files before account closure"
+        }
+      ],
+      "case": "A staff member moves from payroll to marketing and retains finance group membership.",
+      "diagnosis": "Adding new permissions alone accumulates old access. Check effective grants across groups, files and delegated mailboxes.",
+      "task": "Build a transfer checklist with owners and completion evidence.",
+      "solution": "Get role approval, remove obsolete payroll grants, assign marketing resources, check for direct exceptions and record both allowed and denied test outcomes."
+    },
+    {
+      "week": 12,
+      "title": "Tenant administration project",
+      "slug": "week-12-tenant-administration-project",
+      "skills": [
+        {
+          "name": "Change record",
+          "definition": "Documented scope, owner, timing and recovery plan for an administrative change.",
+          "example": "A documented rollout specifies timing, approvals and a recovery owner"
+        },
+        {
+          "name": "Pilot cohort",
+          "definition": "Small representative group used to validate an intended rollout.",
+          "example": "Five representative starters try the planned setup before Monday"
+        },
+        {
+          "name": "Service health",
+          "definition": "Information on provider incidents affecting hosted functionality.",
+          "example": "The provider reports a current issue with meeting access"
+        }
+      ],
+      "case": "Thirty new employees start Monday. Twenty-eight seats are available and a Teams incident affects the pilot.",
+      "diagnosis": "Capacity and service availability are independent blockers. Buying seats cannot resolve the incident.",
+      "task": "Prepare a launch decision covering identities, mail, meetings, devices, ownership and fallback.",
+      "solution": "Resolve the two-seat gap. Pilot sign-in, mailbox, Team access and compliance. Check provider health and agree an alternative meeting route. Record open issues and explicit launch approval."
+    }
+  ]
+}
