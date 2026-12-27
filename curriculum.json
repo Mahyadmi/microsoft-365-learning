@@ -28,7 +28,43 @@
       "case": "A new company wants users to sign in with its existing domain.",
       "diagnosis": "Domain verification, user creation and assigning services are separate stages. Changing mail routing needs its own planned checks.",
       "task": "Write an onboarding sequence for three pilot accounts.",
-      "solution": "Verify ownership through approved DNS administration, create pilot identities, assign the required licences and test sign-in and service access before migration."
+      "solution": "Verify ownership through approved DNS administration, create pilot identities, assign the required licences and test sign-in and service access before migration.",
+      "guide": {
+        "explanation": "Every Microsoft 365 customer gets one tenant. It holds the users, groups, devices and settings, and it starts with a name such as `contoso.onmicrosoft.com`. You then add your own domain so people sign in as `sam@contoso.com`. Subscriptions sit on top and supply the licences.",
+        "table": {
+          "headings": [
+            "Step",
+            "Where",
+            "What proves it worked"
+          ],
+          "rows": [
+            [
+              "Add the domain",
+              "Admin centre, Settings, Domains",
+              "Status shows as awaiting verification"
+            ],
+            [
+              "Add the TXT record",
+              "The company's DNS host",
+              "The domain changes to verified"
+            ],
+            [
+              "Change users' sign-in names",
+              "Users, Active users",
+              "A test user signs in with the new name"
+            ],
+            [
+              "Move email",
+              "MX record at the DNS host",
+              "A test message arrives from outside"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Changing the MX record on the same day as verifying the domain. Verification is harmless, but the MX change redirects live email, so mailboxes must be ready first.",
+        "question": "What is the difference between a tenant and a subscription?",
+        "answer": "The tenant is the company's own directory and settings in Microsoft's cloud. A subscription is what the company buys, such as 80 Business Premium seats. One tenant can hold several subscriptions."
+      }
     },
     {
       "week": 2,
@@ -54,7 +90,48 @@
       "case": "A help desk employee can read a shared document but cannot manage accounts.",
       "diagnosis": "Content access and administrative permissions are independent. Determine the exact support operation before assigning a role.",
       "task": "Draft responsibilities for support, finance and identity administrators.",
-      "solution": "Give finance access to finance content, support only the approved help desk tasks and directory administrators responsibility for privileged changes. Review overlap regularly."
+      "solution": "Give finance access to finance content, support only the approved help desk tasks and directory administrators responsibility for privileged changes. Review overlap regularly.",
+      "guide": {
+        "explanation": "Entra ID stores identities. Access is easier to manage when you give it to a group and then add people to that group. Admin roles are separate again: they control what someone can manage, not which files they can open.",
+        "table": {
+          "headings": [
+            "Need",
+            "Use",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Open a team's files",
+              "Security group or Microsoft 365 group",
+              "Payroll readers"
+            ],
+            [
+              "Share a mailbox, calendar and files",
+              "Microsoft 365 group",
+              "Marketing project"
+            ],
+            [
+              "Reset passwords for ordinary users",
+              "Helpdesk Administrator role",
+              "First-line support"
+            ],
+            [
+              "Manage users and most groups",
+              "User Administrator role",
+              "Second-line support"
+            ],
+            [
+              "Control everything",
+              "Global Administrator role",
+              "A very small number of protected accounts"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Giving Global Administrator because a smaller role \"didn't work\". Find the exact task that failed and look up the least privileged role for it.",
+        "question": "A help desk colleague needs to reset passwords. What would you give them?",
+        "answer": "I'd use the Helpdesk Administrator role, not Global Administrator. It covers password resets for ordinary users. I'd get the request approved, use a separate admin account with MFA and review it later."
+      }
     },
     {
       "week": 3,
@@ -80,7 +157,43 @@
       "case": "A starter has a product assigned but cannot use a required service.",
       "diagnosis": "Check whether the relevant plan is enabled and provisioned, whether assignment errors exist and whether the product includes the feature.",
       "task": "Reconcile 80 purchased seats, 74 assigned and nine approved starters.",
-      "solution": "Six seats remain, leaving a shortfall of three. Confirm actual assignments and obtain approved capacity before promising access."
+      "solution": "Six seats remain, leaving a shortfall of three. Confirm actual assignments and obtain approved capacity before promising access.",
+      "guide": {
+        "explanation": "A licence is a bundle of service plans. The product can be assigned while one service inside it, such as Teams, is switched off. Users also need a usage location before a licence can be assigned.",
+        "table": {
+          "headings": [
+            "Symptom",
+            "Check first",
+            "Likely fix"
+          ],
+          "rows": [
+            [
+              "No licence at all",
+              "Seats left in Billing, Licences",
+              "Free up or buy a seat"
+            ],
+            [
+              "One app missing",
+              "Apps list inside the licence",
+              "Turn the service plan on"
+            ],
+            [
+              "Group assignment error",
+              "Errors on the group's licence page",
+              "Fix seat count, location or conflicting plans"
+            ],
+            [
+              "Just assigned, still missing",
+              "Time since the change",
+              "Wait, then sign out and back in"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Removing and re-adding the whole licence to fix one missing app. Taking away the Exchange plan disconnects the mailbox, so change only the plan that is wrong.",
+        "question": "A new starter has a licence but can't use Teams. What do you check?",
+        "answer": "I'd open the user's licence and check that the Teams plan is on. Then I'd check whether it was only just assigned, whether a policy blocks it, and whether Service health shows a problem."
+      }
     },
     {
       "week": 4,
@@ -106,7 +219,43 @@
       "case": "A user signs in on a managed laptop but access from a personal phone is refused.",
       "diagnosis": "Compare the same application and user at the two timestamps. A device condition may explain the difference.",
       "task": "Write a support note naming the evidence to gather and the approved next step.",
-      "solution": "Record correlation ID, time, policy result and compliance state. Direct the user to a supported device or approved enrolment route while preserving policy."
+      "solution": "Record correlation ID, time, policy result and compliance state. Direct the user to a supported device or approved enrolment route while preserving policy.",
+      "guide": {
+        "explanation": "Sign-in happens in stages: the password or passkey, then MFA, then Conditional Access rules about the device, location and app. The sign-in log shows which stage failed, so read it before you reset anything.",
+        "table": {
+          "headings": [
+            "What the log shows",
+            "Meaning",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Wrong password (error 50126)",
+              "The first stage failed",
+              "Reset only after checking identity"
+            ],
+            [
+              "MFA required, not completed (50074 or 50076)",
+              "The second step was not finished",
+              "Help the user complete or re-register MFA"
+            ],
+            [
+              "Blocked by Conditional Access (53003)",
+              "The rules refused access",
+              "Open the Conditional Access tab and read the policy name"
+            ],
+            [
+              "Device not compliant (53000)",
+              "The device fails a rule",
+              "Check the device in Intune"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Resetting the password for every sign-in problem. If the password was accepted and a policy blocked the device, a reset changes nothing.",
+        "question": "A user can sign in on their laptop but not their phone. How do you investigate?",
+        "answer": "The account works, so I'd compare the two entries in the sign-in log. If the phone shows a Conditional Access failure, I'd read which policy and rule it failed. I'd help them enrol the phone, not switch the policy off."
+      }
     },
     {
       "week": 5,
@@ -132,7 +281,38 @@
       "case": "The enquiries address needs a common history and replies from different staff.",
       "diagnosis": "An alias on one employee’s mailbox ties the history to that person. A shared mailbox better fits team ownership.",
       "task": "Compare the access needed to read enquiries with the permission to reply as the team.",
-      "solution": "Review mailbox access separately from Send As or Send on Behalf. Test approved delegates and verify an unrelated account has no access."
+      "solution": "Review mailbox access separately from Send As or Send on Behalf. Test approved delegates and verify an unrelated account has no access.",
+      "guide": {
+        "explanation": "A user mailbox belongs to one person and needs a licence. A shared mailbox has no sign-in of its own: staff open it from their own accounts. An alias is only an extra address that delivers to an existing mailbox.",
+        "table": {
+          "headings": [
+            "Request",
+            "Best choice",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Four people answer enquiries@",
+              "Shared mailbox",
+              "Shared history and sent items"
+            ],
+            [
+              "Sam also wants samuel@",
+              "Alias",
+              "Same mailbox, second address"
+            ],
+            [
+              "Send one message to all staff",
+              "Distribution list",
+              "No stored history needed"
+            ]
+          ]
+        },
+        "example": "Add-MailboxPermission enquiries@contoso.com -User sam@contoso.com -AccessRights FullAccess\nAdd-RecipientPermission enquiries@contoso.com -Trustee sam@contoso.com -AccessRights SendAs",
+        "mistake": "Granting Full Access and expecting the user to be able to reply from the shared address. Full Access opens the mailbox, while Send As is a separate permission.",
+        "question": "When would you use a shared mailbox?",
+        "answer": "When several people handle the same address and need one history. A shared mailbox under 50 GB normally needs no licence. I'd give Full Access and Send As through each person's own account and keep direct sign-in blocked."
+      }
     },
     {
       "week": 6,
@@ -158,7 +338,43 @@
       "case": "An internal sender reports success but an external recipient has no message.",
       "diagnosis": "Submission, transport and final recipient visibility are different checkpoints. Compare timestamp, message ID and trace outcome.",
       "task": "Draft a triage tree for failed, pending and delivered traces.",
-      "solution": "For failure inspect the diagnostic reason. For pending check the delivery stage. For delivered confirm destination and recipient-side handling without requesting private message contents."
+      "solution": "For failure inspect the diagnostic reason. For pending check the delivery stage. For delivered confirm destination and recipient-side handling without requesting private message contents.",
+      "guide": {
+        "explanation": "Email passes through several hands: the sender's mailbox, Microsoft's filters, the recipient's MX server and then their own filters. Message trace tells you how far it got. \"Delivered\" means the other server accepted it, not that a person saw it.",
+        "table": {
+          "headings": [
+            "Trace status",
+            "Meaning",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Delivered",
+              "The receiving server accepted it",
+              "Ask the recipient's IT team to check quarantine"
+            ],
+            [
+              "Failed",
+              "Delivery was refused",
+              "Read the bounce code"
+            ],
+            [
+              "Pending",
+              "Still being retried",
+              "Check the recipient's domain and wait"
+            ],
+            [
+              "Quarantined or filtered as spam",
+              "Our own filter stopped it",
+              "Review in the Defender portal"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Ignoring the code in the bounce message. 5.1.1 usually means the address does not exist, while 5.7.x usually means a policy or permission refused it.",
+        "question": "A customer says our email never arrived. What do you do?",
+        "answer": "I'd get the sender, recipient, time and subject, then run a message trace. If it was delivered to their server, I'd send them the details so their IT team can look. If it failed, I'd work from the bounce code."
+      }
     },
     {
       "week": 7,
@@ -184,7 +400,43 @@
       "case": "An employee leaves a project group but still opens one file.",
       "diagnosis": "A direct grant, different group or earlier sharing link may still provide access. Trace effective permissions on the item.",
       "task": "Design a review for a confidential project library.",
-      "solution": "List intended readers and editors, inherited and unique grants and link audiences. Remove only obsolete access through approval and retest with representative identities."
+      "solution": "List intended readers and editors, inherited and unique grants and link audiences. Remove only obsolete access through approval and retest with representative identities.",
+      "guide": {
+        "explanation": "SharePoint permissions normally flow down from the site to its libraries, folders and files. Breaking inheritance or creating a sharing link adds a separate route in. When someone still has access, look for that second route.",
+        "table": {
+          "headings": [
+            "Check",
+            "Where",
+            "What you might find"
+          ],
+          "rows": [
+            [
+              "Site membership",
+              "Site permissions",
+              "An old group still listed"
+            ],
+            [
+              "The file itself",
+              "Manage access",
+              "A direct share or a link"
+            ],
+            [
+              "Link type",
+              "Manage access, Links",
+              "A link that works for anyone in the company"
+            ],
+            [
+              "Group nesting",
+              "Entra ID groups",
+              "The user is inside another group"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Removing someone from the Team and assuming every file is closed to them. Sharing links and direct permissions stay until you remove them.",
+        "question": "A former project member can still open one file. Why?",
+        "answer": "Probably a sharing link or a direct permission on that file. I'd open Manage access, find the route, remove it, and ask the user or a test account to confirm it no longer opens."
+      }
     },
     {
       "week": 8,
@@ -210,7 +462,43 @@
       "case": "A departing employee owns a spreadsheet needed every day by finance.",
       "diagnosis": "Personal ownership creates a continuity dependency. Agree a team location and preserve required revisions before changing access.",
       "task": "Plan a transfer with tests for links, editing and recovery.",
-      "solution": "Inventory collaborators, move using an approved method to the team library and validate links and version requirements. Confirm two team members can work independently."
+      "solution": "Inventory collaborators, move using an approved method to the team library and validate links and version requirements. Confirm two team members can work independently.",
+      "guide": {
+        "explanation": "OneDrive is one person's work storage. SharePoint is the team's. If a file matters to a whole department, it should live in SharePoint, so it does not depend on one employee's account.",
+        "table": {
+          "headings": [
+            "Problem",
+            "First tool",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Overwritten content",
+              "Version history",
+              "Restore or copy from an earlier version"
+            ],
+            [
+              "Deleted file",
+              "Recycle bin",
+              "Kept for up to 93 days"
+            ],
+            [
+              "Two copies with a PC name added",
+              "Sync conflict",
+              "Compare both before deleting one"
+            ],
+            [
+              "Employee leaving",
+              "Move files to SharePoint",
+              "Do it before the account is deleted"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Deleting a leaver's account first and asking about files later. By default their OneDrive is kept for only 30 days after deletion, unless the company set a longer period.",
+        "question": "Someone in finance is leaving and owns a spreadsheet everyone uses. What do you do?",
+        "answer": "I'd move it to the finance SharePoint site before their last day, check that permissions and links still work, and have the team confirm they can edit it."
+      }
     },
     {
       "week": 9,
@@ -236,7 +524,38 @@
       "case": "A member sees a team but cannot open a private channel’s files.",
       "diagnosis": "Private channels have their own membership and associated file permissions. Team membership alone is insufficient.",
       "task": "Compare standard and private channel access for a new project member.",
-      "solution": "Confirm team membership for standard content. For restricted material verify explicit channel membership and its associated site. Test the exact file."
+      "solution": "Confirm team membership for standard content. For restricted material verify explicit channel membership and its associated site. Test the exact file.",
+      "guide": {
+        "explanation": "A Team is a Microsoft 365 group with a SharePoint site. Standard channels use the team's main site. Private and shared channels each get their own site and member list, which explains most \"I can see the team but not the files\" tickets.",
+        "table": {
+          "headings": [
+            "Channel type",
+            "Who can see it",
+            "Where files live"
+          ],
+          "rows": [
+            [
+              "Standard",
+              "Everyone in the team",
+              "The team's main site"
+            ],
+            [
+              "Private",
+              "Only added team members",
+              "Its own separate site"
+            ],
+            [
+              "Shared",
+              "Added people, including from outside the team",
+              "Its own separate site"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Making a user a team owner to get them into a private channel. Being an owner of the team does not add them to it. A channel owner adds them.",
+        "question": "A user can see the team but not a private channel. How do you help?",
+        "answer": "That is normal, because private channels have their own members. I'd confirm with the channel owner that the user should have access, ask the owner to add them, then check that the Files tab opens."
+      }
     },
     {
       "week": 10,
@@ -262,7 +581,43 @@
       "case": "A policy targets 60 devices. Forty-five pass, five fail and ten have not reported.",
       "diagnosis": "A sent configuration and confirmed compliance are separate. Unknown state needs investigation.",
       "task": "Calculate confirmed compliance and propose a staged remediation plan.",
-      "solution": "45 of 60 is 75%. Review the five reported failures by reason and investigate ten check-in gaps. Pilot remediation on representative devices before expanding."
+      "solution": "45 of 60 is 75%. Review the five reported failures by reason and investigate ten check-in gaps. Pilot remediation on representative devices before expanding.",
+      "guide": {
+        "explanation": "Intune does two different jobs. A configuration profile sets something, such as turning on BitLocker. A compliance policy checks a rule and reports pass or fail. Conditional Access can then use that result to allow or block access.",
+        "table": {
+          "headings": [
+            "Status",
+            "Meaning",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Compliant",
+              "Every rule passed",
+              "Nothing"
+            ],
+            [
+              "Not compliant",
+              "A rule failed",
+              "Open the device and read which rule"
+            ],
+            [
+              "In grace period",
+              "Failed, but still has time",
+              "Tell the user the deadline"
+            ],
+            [
+              "Not evaluated or old check-in",
+              "No recent result",
+              "Get it online, then choose Sync"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Counting silent devices as failures or as passes. In a group of 60 with 45 passed, 5 failed and 10 silent, the honest answer is \"45 confirmed, 5 failed, 10 unknown\".",
+        "question": "What is the difference between a configuration profile and a compliance policy?",
+        "answer": "A profile sets the device up, such as turning on encryption. A compliance policy checks whether the device meets our rules. Conditional Access can use that check to block devices that fail."
+      }
     },
     {
       "week": 11,
@@ -288,7 +643,38 @@
       "case": "A staff member moves from payroll to marketing and retains finance group membership.",
       "diagnosis": "Adding new permissions alone accumulates old access. Check effective grants across groups, files and delegated mailboxes.",
       "task": "Build a transfer checklist with owners and completion evidence.",
-      "solution": "Get role approval, remove obsolete payroll grants, assign marketing resources, check for direct exceptions and record both allowed and denied test outcomes."
+      "solution": "Get role approval, remove obsolete payroll grants, assign marketing resources, check for direct exceptions and record both allowed and denied test outcomes.",
+      "guide": {
+        "explanation": "Joiners need access, movers need access swapped, and leavers need it removed. Movers cause the most trouble, because people remember to add the new access and forget to take away the old.",
+        "table": {
+          "headings": [
+            "Event",
+            "Do first",
+            "Then"
+          ],
+          "rows": [
+            [
+              "Joiner",
+              "Account, licence, groups for the role",
+              "MFA set-up, laptop, first sign-in test"
+            ],
+            [
+              "Mover",
+              "Remove the old role's groups",
+              "Add the new groups and confirm with both managers"
+            ],
+            [
+              "Leaver",
+              "Block sign-in and revoke sessions",
+              "Handle mailbox and OneDrive, recover the laptop, free the licence"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Copying another employee's groups for a new starter. You also copy any extra access that person has collected over the years. Use a list agreed for the role.",
+        "question": "What would you do on someone's last day?",
+        "answer": "At the agreed time I'd block sign-in, revoke sessions and check their MFA methods. I'd convert or delegate the mailbox, move their files, collect the equipment and free the licence. I'd record each step on the ticket."
+      }
     },
     {
       "week": 12,
@@ -314,7 +700,43 @@
       "case": "Thirty new employees start Monday. Twenty-eight seats are available and a Teams incident affects the pilot.",
       "diagnosis": "Capacity and service availability are independent blockers. Buying seats cannot resolve the incident.",
       "task": "Prepare a launch decision covering identities, mail, meetings, devices, ownership and fallback.",
-      "solution": "Resolve the two-seat gap. Pilot sign-in, mailbox, Team access and compliance. Check provider health and agree an alternative meeting route. Record open issues and explicit launch approval."
+      "solution": "Resolve the two-seat gap. Pilot sign-in, mailbox, Team access and compliance. Check provider health and agree an alternative meeting route. Record open issues and explicit launch approval.",
+      "guide": {
+        "explanation": "This project joins everything together: seats, groups, devices and communication. Treat it as a small change. Check capacity early, try it on a few people, and decide in advance what would make you stop.",
+        "table": {
+          "headings": [
+            "Check",
+            "Evidence",
+            "If it fails"
+          ],
+          "rows": [
+            [
+              "Seats",
+              "28 available, 30 needed",
+              "Order 2 more or agree who waits"
+            ],
+            [
+              "Service health",
+              "Open Teams incident",
+              "Give starters another way to join calls"
+            ],
+            [
+              "Pilot group",
+              "3 accounts tested end to end",
+              "Fix the template before creating the rest"
+            ],
+            [
+              "Day-one support",
+              "Named person and channel",
+              "Do not start without one"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Testing with an admin account. Admins skip many of the limits that normal users meet, so pilot with an ordinary account and an ordinary laptop.",
+        "question": "Thirty people start on Monday. How do you prepare?",
+        "answer": "I'd get the list from HR, check licences straight away and raise any shortage. I'd test two or three accounts end to end, then create the rest from the same template. On Monday I'd be ready for MFA and sign-in questions."
+      }
     }
   ]
 }
